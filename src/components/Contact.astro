@@ -1,0 +1,220 @@
+---
+import { siteConfig } from '@config/cdn';
+
+const { address, phone, email, hours } = siteConfig;
+---
+
+<section id="contact" class="py-20 md:py-28 bg-cream">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-16">
+      <span
+        class="text-brand-600 font-medium tracking-wider uppercase text-sm"
+      >
+        Get in Touch
+      </span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-espresso mt-2">
+        Visit Us Today
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+      <!-- Contact Info -->
+      <div class="space-y-8">
+        <!-- Location -->
+        <div class="flex gap-4">
+          <div
+            class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center flex-shrink-0"
+          >
+            <svg
+              class="w-6 h-6 text-brand-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+              ></path>
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-espresso text-lg">
+              Location
+            </h3>
+            <p class="text-espresso/70 mt-1">
+              {address.street}<br />
+              {address.city}, {address.state} {address.zip}
+            </p>
+          </div>
+        </div>
+
+        <!-- Hours -->
+        <div class="flex gap-4">
+          <div
+            class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center flex-shrink-0"
+          >
+            <svg
+              class="w-6 h-6 text-brand-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-espresso text-lg">Hours</h3>
+            <div class="text-espresso/70 mt-1 space-y-1">
+              <p>
+                <span class="font-medium">Mon-Fri:</span>
+                {hours.weekdays}
+              </p>
+              <p>
+                <span class="font-medium">Saturday:</span>
+                {hours.saturday}
+              </p>
+              <p>
+                <span class="font-medium">Sunday:</span>
+                {hours.sunday}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="flex gap-4">
+          <div
+            class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center flex-shrink-0"
+          >
+            <svg
+              class="w-6 h-6 text-brand-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              ></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-espresso text-lg">
+              Contact
+            </h3>
+            <div class="text-espresso/70 mt-1 space-y-1">
+              <p>
+                <a href={`tel:${phone}`} class="hover:text-brand-600 transition-colors">{phone}</a>
+              </p>
+              <p>
+                <a href={`mailto:${email}`} class="hover:text-brand-600 transition-colors">{email}</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="bg-white rounded-2xl p-8 shadow-sm">
+        <h3 class="font-display text-2xl font-bold text-espresso mb-6">
+          Send us a Message
+        </h3>
+        <form class="space-y-4" id="contact-form">
+          <div>
+            <label for="name" class="block text-sm font-medium text-espresso mb-1"
+              >Name</label
+            >
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-brand-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all"
+              placeholder="Your name"
+            />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-espresso mb-1"
+              >Email</label
+            >
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-brand-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all"
+              placeholder="your@email.com"
+            />
+          </div>
+          <div>
+            <label
+              for="message"
+              class="block text-sm font-medium text-espresso mb-1">Message</label
+            >
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-brand-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all resize-none"
+              placeholder="How can we help you?"></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-brand-600 hover:bg-brand-700 text-white py-3 rounded-xl font-semibold transition-colors"
+          >
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Map Placeholder -->
+    <div class="mt-16 rounded-2xl overflow-hidden h-80 bg-brand-100">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d178788.76865862483!2d-122.77377556253045!3d45.54294199508741!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54950b0b7da97427%3A0x1c36b9e6f6d18591!2sPortland%2C%20OR!5e0!3m2!1sen!2sus!4v1699999999999!5m2!1sen!2sus"
+        width="100%"
+        height="100%"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="BrewHouse Coffee Location"
+      >
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Simple form handling - replace with your preferred form service
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // Get form data
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
+
+    // Here you would typically send to an API
+    // For now, just log and show success
+    console.log('Form submitted:', data);
+
+    alert('Thank you for your message! We\'ll get back to you soon.');
+    form.reset();
+  });
+</script>

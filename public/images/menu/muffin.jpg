@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect fill="#f9ede0" width="400" height="400"/>
+  <ellipse cx="200" cy="220" rx="70" ry="60" fill="#c66a32"/>
+  <ellipse cx="200" cy="180" rx="60" ry="30" fill="#e9be91"/>
+  <circle cx="180" cy="200" r="8" fill="#4a5568"/>
+  <circle cx="220" cy="210" r="8" fill="#4a5568"/>
+  <circle cx="195" cy="230" r="6" fill="#4a5568"/>
+  <text x="200" y="320" font-family="Georgia, serif" font-size="16" fill="#3a1c11" text-anchor="middle">Muffin</text>
+</svg>

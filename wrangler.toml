@@ -1,0 +1,13 @@
+# Cloudflare Pages Configuration
+name = "brewhouse-landing"
+compatibility_date = "2024-01-01"
+pages_build_output_dir = "dist"
+
+# Environment variables (add via Cloudflare Dashboard for secrets)
+# [vars]
+# PUBLIC_SITE_URL = "https://brewhouse.coffee"
+
+# Uncomment when ready to use Bunny CDN
+# [vars]
+# BUNNY_PULL_ZONE = "your-pull-zone.b-cdn.net"
+# BUNNY_STORAGE_ZONE = "your-storage-zone"

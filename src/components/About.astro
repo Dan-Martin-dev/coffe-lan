@@ -1,0 +1,77 @@
+---
+import { getAssetUrl } from '@config/cdn';
+---
+
+<section id="about" class="py-20 md:py-28 bg-brand-950 text-white overflow-hidden">
+  <div class="container mx-auto px-4">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <!-- Image Side -->
+      <div class="relative">
+        <div class="relative z-10">
+          <img
+            src={getAssetUrl('/images/about-barista.jpg')}
+            alt="Our skilled barista crafting coffee"
+            class="rounded-2xl shadow-2xl w-full"
+            loading="lazy"
+          />
+        </div>
+        <!-- Decorative elements -->
+        <div
+          class="absolute -bottom-6 -right-6 w-48 h-48 bg-brand-600/20 rounded-2xl -z-0"
+        >
+        </div>
+        <div
+          class="absolute -top-6 -left-6 w-32 h-32 bg-brand-500/10 rounded-full -z-0"
+        >
+        </div>
+      </div>
+
+      <!-- Content Side -->
+      <div>
+        <span
+          class="text-brand-400 font-medium tracking-wider uppercase text-sm"
+        >
+          Our Story
+        </span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-2 mb-6">
+          More Than Just Coffee
+        </h2>
+
+        <div class="space-y-4 text-white/80 leading-relaxed">
+          <p>
+            Founded in 2018, BrewHouse Coffee started as a small passion project
+            in the heart of Portland. What began as a dream to serve the perfect
+            cup has grown into a beloved community gathering place.
+          </p>
+          <p>
+            We believe that great coffee is an art form. That's why we source our
+            beans directly from sustainable farms around the world, roast them
+            in-house in small batches, and train our baristas in the craft of
+            espresso perfection.
+          </p>
+          <p>
+            But we're more than just coffee. We're the morning ritual that starts
+            your day right. We're the afternoon break that recharges your spirit.
+            We're the cozy corner where friendships bloom and ideas come to life.
+          </p>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-6 mt-10">
+          <div>
+            <div class="font-display text-4xl font-bold text-brand-400">7+</div>
+            <div class="text-white/60 text-sm mt-1">Years Brewing</div>
+          </div>
+          <div>
+            <div class="font-display text-4xl font-bold text-brand-400">50K+</div>
+            <div class="text-white/60 text-sm mt-1">Happy Customers</div>
+          </div>
+          <div>
+            <div class="font-display text-4xl font-bold text-brand-400">12</div>
+            <div class="text-white/60 text-sm mt-1">Coffee Origins</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

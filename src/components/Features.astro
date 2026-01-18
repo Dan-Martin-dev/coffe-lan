@@ -1,0 +1,75 @@
+---
+const features = [
+  {
+    icon: 'coffee',
+    title: 'Artisan Roasted',
+    description:
+      'Our beans are carefully sourced and roasted in small batches for maximum freshness and flavor.',
+  },
+  {
+    icon: 'leaf',
+    title: 'Sustainably Sourced',
+    description:
+      'We partner directly with farmers who use sustainable practices and fair trade principles.',
+  },
+  {
+    icon: 'heart',
+    title: 'Made with Love',
+    description:
+      'Every cup is crafted by our skilled baristas who are passionate about the perfect brew.',
+  },
+  {
+    icon: 'clock',
+    title: 'Open Daily',
+    description:
+      'Start your morning right or wind down your evening - we\'re here when you need us.',
+  },
+];
+
+const iconPaths: Record<string, string> = {
+  coffee:
+    'M2 21V19H20V21H2ZM4 18C3.45 18 2.979 17.804 2.587 17.412C2.195 17.02 1.999 16.549 2 16V9C2 7.9 2.392 6.958 3.175 6.175C3.958 5.392 4.9 5 6 5H18C18.55 5 19.021 5.196 19.413 5.587C19.805 5.979 20.001 6.449 20 7V9H18V7H6C5.45 7 4.979 7.196 4.587 7.588C4.195 7.98 3.999 8.451 4 9V16H20V13H22V16C22 16.55 21.804 17.021 21.412 17.413C21.02 17.805 20.549 18.001 20 18H4ZM20 11V9H22V11H20Z',
+  leaf: 'M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22L6.66 19.7C7.14 19.87 7.64 20 8 20C19 20 22 3 22 3C21 5 14 5.25 9 6.25C4 7.25 2 11.5 2 13.5C2 15.5 3.75 17.25 3.75 17.25C7 8 17 8 17 8Z',
+  heart:
+    'M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5C2 5.41 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.41 22 8.5C22 12.27 18.6 15.36 13.45 20.03L12 21.35Z',
+  clock:
+    'M12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20ZM12.5 7H11V13L16.2 16.2L17 14.9L12.5 12.2V7Z',
+};
+---
+
+<section id="features" class="py-20 md:py-28 bg-cream">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-16">
+      <span
+        class="text-brand-600 font-medium tracking-wider uppercase text-sm"
+      >
+        Why Choose Us
+      </span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-espresso mt-2">
+        Crafted with Passion
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {
+        features.map((feature) => (
+          <div class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <div class="w-14 h-14 bg-brand-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-600 transition-colors">
+              <svg
+                class="w-7 h-7 text-brand-600 group-hover:text-white transition-colors"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d={iconPaths[feature.icon]} />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-espresso mb-3">
+              {feature.title}
+            </h3>
+            <p class="text-espresso/70 leading-relaxed">{feature.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

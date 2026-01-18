@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect fill="#f9ede0" width="400" height="400"/>
+  <circle cx="200" cy="200" r="80" fill="#844429"/>
+  <circle cx="200" cy="200" r="40" fill="#3a1c11"/>
+  <text x="200" y="210" font-family="Georgia, serif" font-size="18" fill="#fdf8f3" text-anchor="middle">Espresso</text>
+</svg>

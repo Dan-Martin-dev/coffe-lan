@@ -1,0 +1,129 @@
+---
+import { siteConfig } from '@config/cdn';
+
+const navLinks = [
+  { href: '#home', label: 'Home' },
+  { href: '#menu', label: 'Menu' },
+  { href: '#about', label: 'About' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header
+  id="header"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+>
+  <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#home" class="flex items-center gap-2 group">
+      <svg
+        class="w-10 h-10 text-brand-600 group-hover:text-brand-700 transition-colors"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
+        <path
+          d="M2 21V19H20V21H2ZM4 18C3.45 18 2.979 17.804 2.587 17.412C2.195 17.02 1.999 16.549 2 16V9C2 7.9 2.392 6.958 3.175 6.175C3.958 5.392 4.9 5 6 5H18C18.55 5 19.021 5.196 19.413 5.587C19.805 5.979 20.001 6.449 20 7V9H18V7H6C5.45 7 4.979 7.196 4.587 7.588C4.195 7.98 3.999 8.451 4 9V16H20V13H22V16C22 16.55 21.804 17.021 21.412 17.413C21.02 17.805 20.549 18.001 20 18H4ZM20 11V9H22V11H20Z"
+        ></path>
+      </svg>
+      <span class="font-display text-xl font-bold text-espresso"
+        >{siteConfig.name}</span
+      >
+    </a>
+
+    <!-- Desktop Navigation -->
+    <ul class="hidden md:flex items-center gap-8">
+      {
+        navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="text-espresso/80 hover:text-brand-600 font-medium transition-colors"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- CTA Button -->
+    <a
+      href="#contact"
+      class="hidden md:inline-flex bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-full font-medium transition-colors"
+    >
+      Order Now
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <button
+      id="mobile-menu-btn"
+      class="md:hidden p-2 text-espresso"
+      aria-label="Toggle menu"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden bg-cream border-t border-brand-100"
+  >
+    <ul class="container mx-auto px-4 py-4 space-y-4">
+      {
+        navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="block text-espresso/80 hover:text-brand-600 font-medium transition-colors"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a
+          href="#contact"
+          class="inline-block bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-full font-medium transition-colors"
+        >
+          Order Now
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  // Header scroll effect
+  const header = document.getElementById('header');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header?.classList.add('bg-cream/95', 'backdrop-blur-md', 'shadow-sm');
+    } else {
+      header?.classList.remove('bg-cream/95', 'backdrop-blur-md', 'shadow-sm');
+    }
+  });
+
+  // Mobile menu toggle
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  mobileMenuBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+
+  // Close mobile menu on link click
+  mobileMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileMenu?.classList.add('hidden');
+    });
+  });
+</script>
